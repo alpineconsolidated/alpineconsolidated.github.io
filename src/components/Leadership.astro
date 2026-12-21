@@ -1,0 +1,52 @@
+---
+import PersonCard from "./PersonCard.astro";
+import { leaders } from "../data/leadership";
+import path from "../assets/images/path.svg";
+---
+
+<div class="leadershipContainer">
+  <div class="path">
+    <img
+      src={path.src}
+      width={path.width}
+      height={path.height}
+      alt=""
+      aria-hidden="true"
+    />
+  </div>
+  <div class="leadershipTitle">
+    <h1>LEADERSHIP</h1>
+  </div>
+  <div class="peopleContainer">
+    {leaders.map((person) => <PersonCard person={person} />)}
+  </div>
+</div>
+
+<style>
+  .path {
+    position: absolute;
+    top: -2rem;
+    left: -10rem;
+  }
+
+  .leadershipTitle {
+    margin-bottom: 6.7rem;
+  }
+
+  .peopleContainer {
+    display: flex;
+    position: relative;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  @media all and (max-width: 768px) {
+    .peopleContainer {
+      justify-content: center;
+    }
+
+    .path {
+      display: none;
+    }
+  }
+</style>

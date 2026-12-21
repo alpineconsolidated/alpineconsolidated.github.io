@@ -1,0 +1,141 @@
+---
+import Page from "../../layouts/Page.astro";
+import HeroVentures from "../../components/HeroVentures.astro";
+import Testimonial from "../../components/Testimonial.astro";
+import LetterBox from "../../components/LetterBox.astro";
+import ColumnBox from "../../components/ColumnBox.astro";
+import Map from "../../components/Map.astro";
+
+import triangle5 from "../../assets/images/triangle5.svg";
+---
+
+<Page title="Alpine TEC">
+  <section class="hero black">
+    <HeroVentures learnMoreHref="#alpinetec-difference" />
+  </section>
+
+  <section class="whiteTEC">
+    <Testimonial />
+  </section>
+
+  <section style="position: relative;" class="whiteTEC">
+    <span
+      id="alpinetec-difference"
+      style="position: absolute; top: -90px;"
+    ></span>
+    <LetterBox />
+  </section>
+
+  <section class="black">
+    <ColumnBox />
+  </section>
+
+  <section class="white">
+    <div class="column-grid">
+      <div class="hideOnSmallTablet box-half">
+        <div class="imageContainer">
+          <div class="triangleImage">
+            <img
+              class="responsive-image"
+              src={triangle5.src}
+              width={triangle5.width}
+              height={triangle5.height}
+              alt="What we are looking for graphic"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="textContainer box-half">
+        <div>
+          <h1>
+            <span class="noWrap">WHAT WE’RE</span>
+            <br />
+            <span class="noWrap">LOOKING FOR</span>
+          </h1>
+          <h3>
+            We are most interested in SaaS companies and tech-enabled services
+            business or digital transformation opportunities in more traditional
+            situations.
+          </h3>
+          <div class="showOnSmallTablet">
+            <div class="imageContainer">
+              <div class="triangleImage">
+                <img
+                  class="responsive-image"
+                  src={triangle5.src}
+                  width={triangle5.width}
+                  height={triangle5.height}
+                  alt="What we are looking for graphic"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+          <p>
+            Our team has experience across a broad number of sectors. We want to
+            rely on the entrepreneur to provide the domain knowledge while we
+            lean in on the technology and help with the go-to-market.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="white">
+    <Map />
+  </section>
+</Page>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background-image: url("../../assets/images/heroTriangle.webp");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: 100% 100%;
+    min-height: 63.4rem;
+  }
+
+  .textContainer {
+    display: flex;
+    align-items: center;
+  }
+
+  .imageContainer {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+
+  .triangleImage {
+    max-width: 50rem;
+  }
+
+  @media all and (max-width: 1024px) {
+    .hero {
+      min-height: inherit;
+    }
+  }
+
+  @media all and (max-width: 968px) {
+    .imageContainer {
+      justify-content: center;
+    }
+
+    .triangleImage {
+      max-width: 24rem;
+      margin-bottom: 2.5rem;
+    }
+  }
+
+  @media all and (max-width: 540px) {
+    .hero {
+      background-position: -50% 0;
+      background-size: cover;
+      min-height: 52rem;
+    }
+  }
+</style>

@@ -1,0 +1,301 @@
+---
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  logo: ImageMetadata;
+  currentPath: string;
+}
+
+const { logo, currentPath } = Astro.props;
+const showTecVentures = false;
+---
+
+<nav class="navbar">
+  <div class="container box-wide">
+    <a href="/" class="logo" aria-label="Alpine Consolidated Home">
+      <img
+        src={logo.src}
+        width={logo.width}
+        height={logo.height}
+        alt="Alpine Consolidated"
+      />
+    </a>
+
+    <button
+      type="button"
+      class="burgerMenu"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      data-burger
+    >
+      <span class="menuLine" data-burger-line></span>
+      <span class="menuLine" data-burger-line></span>
+      <span class="menuLine" data-burger-line></span>
+    </button>
+
+    <ul class="menu">
+      <li class="menuItem">
+        <a href="/" class={currentPath === "/" ? "active" : ""}>
+          Alpine Consolidated
+        </a>
+      </li>
+      {
+        showTecVentures && (
+          <li class="menuItem">
+            <a href="/TEC" class={currentPath === "/TEC" ? "active" : ""}>
+              AlpineTEC Ventures
+            </a>
+          </li>
+        )
+      }
+      <li class="menuItem">
+        <a href="#contact">Contact Us</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<div class="mobileMenu" data-mobile-menu>
+  <ul>
+    <li class="menuItem">
+      <a
+        href="/"
+        class={currentPath === "/" ? "active" : ""}
+        data-mobile-link
+      >
+        Alpine Consolidated
+      </a>
+    </li>
+    {
+      showTecVentures && (
+        <li class="menuItem">
+          <a
+            href="/TEC"
+            class={currentPath === "/TEC" ? "active" : ""}
+            data-mobile-link
+          >
+            AlpineTEC Ventures
+          </a>
+        </li>
+      )
+    }
+    <li class="menuItem">
+      <a href="#contact" data-mobile-link>Contact Us</a>
+    </li>
+  </ul>
+</div>
+
+<div class="spacer"></div>
+
+<script>
+  const burger = document.querySelector<HTMLButtonElement>("[data-burger]");
+  const lines = document.querySelectorAll<HTMLElement>("[data-burger-line]");
+  const mobileMenu = document.querySelector<HTMLElement>("[data-mobile-menu]");
+  const mobileLinks = document.querySelectorAll<HTMLAnchorElement>("[data-mobile-link]");
+
+  let isOpen = false;
+  let isClosing = false;
+
+  function closeMenu() {
+    if (!isOpen || isClosing || !mobileMenu || !burger) return;
+    isClosing = true;
+    burger.setAttribute("aria-expanded", "false");
+    mobileMenu.classList.add("closingMenu");
+    lines.forEach((line) => line.classList.remove("closing"));
+
+    window.setTimeout(() => {
+      mobileMenu.classList.remove("isOpen", "closingMenu");
+      isOpen = false;
+      isClosing = false;
+    }, 350);
+  }
+
+  function toggleMenu() {
+    if (isClosing || !mobileMenu || !burger) return;
+    if (!isOpen) {
+      isOpen = true;
+      burger.setAttribute("aria-expanded", "true");
+      mobileMenu.classList.remove("closingMenu");
+      mobileMenu.classList.add("isOpen");
+      lines.forEach((line) => line.classList.add("closing"));
+    } else {
+      closeMenu();
+    }
+  }
+
+  burger?.addEventListener("click", toggleMenu);
+  mobileLinks.forEach((link) => link.addEventListener("click", closeMenu));
+</script>
+
+<style>
+  .navbar {
+    position: fixed;
+    width: 100%;
+    z-index: 9999;
+    background-color: #fff;
+  }
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+    height: 9rem;
+    align-items: center;
+  }
+
+  .burgerMenu {
+    display: none;
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .logo img {
+    height: 6rem;
+    width: auto;
+  }
+
+  .menu {
+    display: flex;
+  }
+
+  .mobileMenu {
+    display: none;
+  }
+
+  .menuItem {
+    font-family: "montserratregular", sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.53px;
+    line-height: 1.9rem;
+    margin-left: 2.4rem;
+    color: #000;
+    cursor: pointer;
+  }
+
+  .mobileMenu .menuItem {
+    margin-left: 0;
+    margin-bottom: 2.8rem;
+  }
+
+  .mobileMenu .menuItem:first-child {
+    margin-top: 1.5rem;
+  }
+
+  .mobileMenu .menuItem:last-child {
+    margin-bottom: 4.4rem;
+  }
+
+  .menuLine {
+    display: block;
+    width: 2.5rem;
+    height: 0.4rem;
+    margin: 0.6rem 0;
+    border-radius: 112rem;
+    background: #2cc84d;
+    transition:
+      transform 0.3s,
+      background-color 0.3s 0.2s,
+      opacity 0.3s,
+      width 0.3s;
+  }
+
+  .closing.menuLine:nth-child(1) {
+    transform: rotate(-45deg) translate(-9px, 6px);
+    width: 5.5rem;
+  }
+
+  .closing.menuLine:nth-child(2) {
+    opacity: 0;
+  }
+
+  .closing.menuLine:nth-child(3) {
+    transform: rotate(45deg) translate(-15px, -15px);
+  }
+
+  .menuLine:nth-child(2) {
+    width: 4rem;
+  }
+
+  .menuLine:nth-child(3) {
+    width: 5.5rem;
+  }
+
+  .active {
+    color: #2cc84d;
+    font-family: "montserratbold", sans-serif;
+  }
+
+  .spacer {
+    height: 9rem;
+    width: 100%;
+  }
+
+  @media all and (max-width: 1024px) {
+    .menu {
+      display: none;
+    }
+
+    .mobileMenu.isOpen {
+      position: fixed;
+      z-index: 100;
+      width: 100%;
+      transform: translateY(-9rem);
+      display: block;
+      text-align: center;
+      background-color: #fff;
+      animation: slide-down-div 0.45s ease forwards;
+    }
+
+    .mobileMenu.isOpen.closingMenu {
+      transform: translateY(9rem);
+      animation: slide-up-div 0.35s ease forwards;
+    }
+
+    .mobileMenu.isOpen ul {
+      opacity: 0;
+      animation: slide-down-text 0.45s ease forwards;
+      animation-delay: 0.12s;
+    }
+
+    .burgerMenu {
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .logo img {
+      height: 4.8rem;
+      width: auto;
+    }
+  }
+
+  @keyframes slide-down-div {
+    100% {
+      transform: translateY(9rem);
+    }
+  }
+
+  @keyframes slide-up-div {
+    100% {
+      transform: translateY(-9rem);
+    }
+  }
+
+  @keyframes slide-down-text {
+    0% {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

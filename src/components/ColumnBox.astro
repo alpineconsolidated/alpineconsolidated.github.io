@@ -1,0 +1,103 @@
+---
+import path from "../assets/images/path.svg";
+---
+
+<div class="container">
+  <div class="path">
+    <img
+      src={path.src}
+      width={path.width}
+      height={path.height}
+      alt=""
+      aria-hidden="true"
+    />
+  </div>
+  <div class="title">
+    <h1>
+      WHAT <br />
+      WE BELIEVE
+    </h1>
+  </div>
+  <div class="column-grid">
+    <div class="textBox box-third">
+      <h3 class="subtitle">
+        Capital is a commodity...
+        <br />
+        We will do more
+      </h3>
+      <p>
+        At Alpine, we can bring technologists, sales expertise, and management
+        assistance to our portfolio. Whatever our partner companies need to
+        scale.
+      </p>
+    </div>
+    <div class="textBox box-third">
+      <h3 class="subtitle">Entrepreneurship is our passion</h3>
+      <p>
+        At our core, we are entrepreneurs first and investors second. We have
+        walked in your shoes. We have each founded companies, raised money, and
+        had sleepless nights. We get it.
+      </p>
+    </div>
+    <div class="textBox box-third">
+      <h3 class="subtitle">Always enter with the exit in mind</h3>
+      <p>
+        Our focus is helping our entrepreneurs realize their ambitions and find
+        their exit. When we invest, we want to work with you on your exit
+        strategy from day one, helping scale for a purpose and with an outcome
+        in mind.
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .container {
+    position: relative;
+  }
+
+  .title {
+    margin-bottom: 10rem;
+    position: relative;
+  }
+
+  .subtitle {
+    margin-bottom: 1rem;
+  }
+
+  .textBox {
+    padding: 0 1.5rem;
+  }
+
+  .textBox:first-child {
+    padding-left: 0;
+  }
+
+  .textBox:last-child {
+    padding-right: 0;
+  }
+
+  .path {
+    position: absolute;
+    top: -4rem;
+    left: -10rem;
+  }
+
+  @media all and (max-width: 990px) {
+    .textBox {
+      margin-bottom: 2rem;
+      padding: 0 2rem 0 0;
+    }
+  }
+
+  @media all and (max-width: 768px) {
+    .title {
+      margin-bottom: 5rem;
+    }
+
+    .path {
+      top: -10rem;
+      left: -50rem;
+    }
+  }
+</style>

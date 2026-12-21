@@ -1,0 +1,79 @@
+---
+import triangle3 from "../assets/images/triangle3.webp";
+---
+
+<div class="column-grid">
+  <div class="textBox box-half">
+    <div class="imageContainer">
+      <img
+        class="responsive-image"
+        src={triangle3.src}
+        width={triangle3.width}
+        height={triangle3.height}
+        alt="Alpine partner graphic"
+        loading="lazy"
+      />
+    </div>
+  </div>
+  <div class="textBox box-half">
+    <div>
+      <p class="testimonialText">
+        “Alpine has been an amazing partner. They rolled up their sleeves and
+        immediately started to help scale our company bringing new customers and
+        a pipeline of new opportunities. They stepped into management roles when
+        we needed help, and their capital and sales expertise were instrumental
+        in retaining and attracting our highly skilled engineers who are excited
+        by the influx of new projects.”
+      </p>
+      <h5>Daniel Markovits</h5>
+      <p>
+        Director of Engineering @{" "}
+        <a
+          href="https://www.e-spres-oh.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="companyName">[e-spres-oh]</span>
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .imageContainer {
+    max-width: 49rem;
+  }
+
+  .textBox {
+    display: flex;
+    align-items: center;
+  }
+
+  .testimonialText {
+    font-family: "montserratregular", sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.67px;
+    line-height: 3.2rem;
+    margin-bottom: 3.6rem;
+  }
+
+  .companyName {
+    font-family: "montserratbold", sans-serif;
+    cursor: pointer;
+  }
+
+  @media all and (max-width: 968px) {
+    .imageContainer {
+      max-width: 24rem;
+      margin: 0 auto 2.5rem auto;
+    }
+
+    .testimonialText {
+      font-size: 1.8rem;
+      letter-spacing: 0.6px;
+      line-height: 2.8rem;
+      margin-bottom: 3.6rem;
+    }
+  }
+</style>

@@ -1,0 +1,137 @@
+---
+interface Props {
+  learnMoreHref?: string;
+}
+
+const { learnMoreHref = "#our-focus" } = Astro.props;
+---
+
+<div class="column-grid">
+  <div class="box-half">
+    <div class="container">
+      <div class="textBox">
+        <h1 class="specialTitle">
+          <span style="white-space: nowrap;">WASHINGTON BASED</span>
+          <br />
+          <span style="white-space: nowrap;" class="highlight">
+            VENTURE INVESTMENT
+          </span>
+          <br />
+          <span style="white-space: nowrap;">COMPANY SINCE 1996</span>
+        </h1>
+        <h4 class="text">
+          An unparalleled history of successful investor returns by
+          capitalizing, growing, and exiting unique business models in
+          industries few could envision.
+        </h4>
+      </div>
+      <div class="buttons">
+        <a href="#contact" class="btn btnFull">CONTACT US</a>
+        <a href={learnMoreHref} class="btn btnEmpty">LEARN MORE</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .textBox {
+    position: relative;
+    z-index: 1;
+  }
+
+  .specialTitle {
+    font-size: 4rem;
+    font-family: "montserratlight", sans-serif;
+    letter-spacing: 1.33px;
+    line-height: 4.8rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .highlight {
+    font-family: "montserratextrabold", sans-serif;
+  }
+
+  .text {
+    margin-bottom: 4rem;
+  }
+
+  .buttons {
+    display: flex;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0;
+    height: 5rem;
+    min-width: 18.5rem;
+    border: 2px solid #2cc84d;
+    letter-spacing: 0.53px;
+    line-height: 1.9rem;
+    font-family: "montserratbold", sans-serif;
+    font-size: 1.6rem;
+    cursor: pointer;
+    margin-right: 2.4rem;
+    padding: 0 1.6rem;
+  }
+
+  .btn:last-child {
+    margin-right: 0;
+  }
+
+  .btnFull {
+    color: white;
+    background-color: #2cc84d;
+  }
+
+  .btnEmpty {
+    color: #2cc84d;
+    background-color: transparent;
+  }
+
+  @media all and (max-width: 768px) {
+    .specialTitle {
+      font-size: 2.4rem;
+      letter-spacing: 0.8px;
+      line-height: 2.9rem;
+    }
+  }
+
+  @media all and (max-width: 540px) {
+    .container {
+      min-height: 40rem;
+    }
+
+    .buttons {
+      display: block;
+    }
+
+    .btn {
+      display: flex;
+      width: 100%;
+      margin-bottom: 1.6rem;
+      margin-right: 0;
+    }
+
+    .btn:last-child {
+      margin-bottom: 0;
+    }
+
+    .textBox h4 {
+      margin-bottom: 6rem;
+    }
+  }
+
+  @media all and (max-width: 370px) {
+    .specialTitle {
+      font-size: 2.1rem;
+    }
+  }
+</style>

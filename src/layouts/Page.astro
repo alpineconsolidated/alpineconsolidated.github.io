@@ -1,0 +1,66 @@
+---
+import "../styles/base.css";
+import "../styles/fonts.css";
+import "../styles/global.css";
+
+import Navbar from "../components/Navbar.astro";
+import ContactForm from "../components/ContactForm.astro";
+
+import logoAlpine from "../assets/images/AlpineCons_H.svg";
+import logoAlpineTEC from "../assets/images/AlpineTEC_H.svg";
+import logoAlpineBig from "../assets/images/AlpineCons_V.svg";
+import logoAlpineTECBig from "../assets/images/AlpineTEC_V.svg";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isHome = pathname === "/";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href={isHome ? "/faviconA-32x32.png" : "/favicon-32x32.png"}
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href={isHome ? "/faviconA-16x16.png" : "/favicon-16x16.png"}
+    />
+  </head>
+  <body>
+    <div style="overflow: hidden;">
+      <Navbar
+        logo={isHome ? logoAlpine : logoAlpineTEC}
+        currentPath={pathname}
+      />
+      <main class="box-wide">
+        <slot />
+      </main>
+      <div
+        style={!isHome ? "background-color: #fff;" : undefined}
+        class="contactSectionContainer"
+      >
+        <div class="box-wide">
+          <section class="contactSection">
+            <ContactForm
+              route={isHome ? "alpine" : "alpineTEC"}
+              logo={isHome ? logoAlpineBig : logoAlpineTECBig}
+            />
+          </section>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

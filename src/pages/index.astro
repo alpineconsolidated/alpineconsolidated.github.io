@@ -1,0 +1,223 @@
+---
+import Page from "../layouts/Page.astro";
+import Hero from "../components/Hero.astro";
+import Parallax from "../components/Parallax.astro";
+import Leadership from "../components/Leadership.astro";
+import Advisors from "../components/Advisors.astro";
+
+import triangle1 from "../assets/images/triangle1.webp";
+import triangle2 from "../assets/images/triangle2.webp";
+import mountains from "../assets/images/mountains-advisors.svg";
+---
+
+<Page title="Alpine Consolidated">
+  <section class="hero black">
+    <Hero learnMoreHref="#our-focus" />
+  </section>
+
+  <section style="position: relative;" class="white">
+    <span id="our-focus" style="position: absolute; top: -90px;"></span>
+    <div class="column-grid">
+      <div class="hideOnSmallTablet box-half">
+        <div class="imageContainer">
+          <Parallax image={triangle1} size="small" alt="Our focus graphic" />
+        </div>
+      </div>
+      <div class="textContainer box-half">
+        <div>
+          <h1>
+            <span class="noWrap">OUR FOCUS</span>
+          </h1>
+          <h3>
+            We invest in entrepreneurs who we can help make waves developing new
+            services across multiple sectors of today’s economy.
+          </h3>
+
+          <div class="showOnSmallTablet">
+            <div class="imageContainer">
+              <Parallax
+                image={triangle1}
+                size="small"
+                alt="Our focus graphic"
+              />
+            </div>
+          </div>
+
+          <p>
+            Since 1996, Alpine Consolidated and its team have structured, led,
+            and delivered multiple initial public offerings and exits in the US
+            and the UK, delivering outsized returns to investors and successful
+            exits every time. It has created new industry leaders in fragmented
+            industries by backing disciplined and practical innovators that have
+            redefined business for the 21st century.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="white">
+    <div class="column-grid">
+      <div class="box-half">
+        <div>
+          <h1 class="noWrap">OUR EXPERIENCE</h1>
+          <h3>
+            We are seasoned investors and entrepreneurs with deep management
+            experience who do more than invest capital.
+          </h3>
+
+          <div class="showOnSmallTablet">
+            <div class="imageContainer">
+              <Parallax
+                image={triangle2}
+                size="big"
+                alt="Our experience graphic"
+              />
+            </div>
+          </div>
+
+          <p>
+            Our team members have experience as founders, investors, directors
+            or management in a number of public and private companies including
+            Travel Services International (NASDAQ: TRVL), Resortquest
+            International (NYSE: RZT), Hotels.Com (NASDAQ: ROOM), Online Travel
+            Corp (LSE: OTC), Great Wolf Resorts (NYSE: WOLF), Orbitz (NASDAQ:
+            ORBZ), YouBet (NASDAQ: UBET) and Angie’s List (NASDAQ: ANGI). Our
+            privately-held ventures include Vacationlink (acquired by Kinderhook
+            Industries), AudioNow (acquired by Zeno Media), Espresoh
+            Technologies (acquired by Alpine Consolidated), SIM Partners
+            (acquired by Reputation.com), Signal and ParkWhiz.
+          </p>
+          <br />
+          <br />
+          <p>
+            We are seasoned investors and executives with deep management
+            experience who do more than invest capital. We are “all in” for the
+            Entrepreneurs, we support and provide critical services so our
+            ventures can focus on product development and sales.
+          </p>
+        </div>
+      </div>
+
+      <div class="box-half hideOnSmallTablet">
+        <div style="justify-content: flex-end;" class="imageContainer">
+          <Parallax image={triangle2} size="big" alt="Our experience graphic" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="position: relative;" class="black">
+    <span id="leadership" style="position: absolute; top: -70px;"></span>
+    <Leadership />
+  </section>
+
+  <section class="advisorsSection">
+    <div class="mountains">
+      <img
+        src={mountains.src}
+        width={mountains.width}
+        height={mountains.height}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+      />
+    </div>
+    <div class="greyBackground"></div>
+    <span style="position: absolute; top: -40px;" id="advisors"></span>
+    <Advisors />
+  </section>
+</Page>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background-image: url("../assets/images/wis.webp");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: 100% 100%;
+    min-height: 63.4rem;
+  }
+
+  .textContainer {
+    display: flex;
+    align-items: center;
+  }
+
+  .imageContainer {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+
+  .advisorsSection {
+    position: relative;
+    padding: 12rem 4rem;
+    overflow: visible;
+  }
+
+  .mountains img {
+    position: absolute;
+    min-width: 100vw;
+    height: auto;
+    top: 29rem;
+    left: calc(-50vw + 50%);
+    pointer-events: none;
+  }
+
+  .greyBackground {
+    position: absolute;
+    background-color: #ccc;
+    min-width: 100vw;
+    min-height: 50%;
+    bottom: 0;
+    left: calc(-50vw + 50%);
+    z-index: -1;
+  }
+
+  @media all and (max-width: 1024px) {
+    .hero {
+      min-height: inherit;
+    }
+  }
+
+  @media all and (max-width: 968px) {
+    .imageContainer {
+      justify-content: center;
+    }
+  }
+
+  @media all and (max-width: 768px) {
+    .mountains img {
+      top: 21rem;
+    }
+
+    .greyBackground {
+      min-height: 60%;
+    }
+  }
+
+  @media all and (max-width: 580px) {
+    .mountains img {
+      display: none;
+    }
+
+    .greyBackground {
+      display: none;
+    }
+  }
+
+  @media all and (max-width: 540px) {
+    .hero {
+      background-position: 0 0;
+      background-size: cover;
+      min-height: 52rem;
+    }
+
+    .advisorsSection {
+      padding: 6rem 0;
+    }
+  }
+</style>

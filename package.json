@@ -1,32 +1,16 @@
 {
-  "name": "alpine-website-nextjs",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "alpineconsolidated.github.io",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start -p $PORT",
-    "heroku-postbuild": "npm run build"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/e-spres-oh/alpine-website-nextjs.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/e-spres-oh/alpine-website-nextjs/issues"
-  },
-  "homepage": "https://github.com/e-spres-oh/alpine-website-nextjs#readme",
   "dependencies": {
     "@emailjs/browser": "^5.0.3",
-    "formik": "^2.4.9",
-    "lodash-es": "^4.18.1",
-    "next": "^16.5.3",
-    "react": "^19.2.8",
-    "react-dom": "^19.3.1",
-    "yup": "^1.7.1"
+    "astro": "^5.7.0"
   }
 }

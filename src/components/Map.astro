@@ -1,0 +1,130 @@
+---
+import map from "../assets/images/map.svg";
+import location from "../assets/images/location.svg";
+import locationGreen from "../assets/images/locationGreen.svg";
+---
+
+<div class="column-grid">
+  <div class="columnLeft box-third">
+    <div class="title">
+      <h1>WHERE</h1>
+    </div>
+    <div class="container">
+      <div class="address">
+        <img
+          src={location.src}
+          width={location.width}
+          height={location.height}
+          alt=""
+          aria-hidden="true"
+        />
+        <p>
+          <span class="locationText">Headquartered in</span>
+          <br />
+          <span class="highlight">Washington DC</span>
+        </p>
+      </div>
+      <div class="address">
+        <img
+          src={location.src}
+          width={location.width}
+          height={location.height}
+          alt=""
+          aria-hidden="true"
+        />
+        <p>
+          <span class="locationText">Offices in</span>
+          <br />
+          <span class="highlight">Chicago</span>
+        </p>
+      </div>
+      <div class="address">
+        <img
+          src={locationGreen.src}
+          width={locationGreen.width}
+          height={locationGreen.height}
+          alt=""
+          aria-hidden="true"
+        />
+        <p>
+          <span class="locationText">Investments</span>
+          <br />
+          <span class="highlight">Globally</span>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="columnRight box-two-thirds">
+    <div class="mapContainer">
+      <img
+        class="responsive-image"
+        src={map.src}
+        width={map.width}
+        height={map.height}
+        alt="Global investment map"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</div>
+
+<style>
+  .columnLeft {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .columnRight {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .title {
+    margin-bottom: 5.7rem;
+  }
+
+  .address {
+    display: flex;
+    margin-bottom: 5rem;
+    align-items: center;
+  }
+
+  .address:last-child {
+    margin-bottom: 0;
+  }
+
+  .address img {
+    margin-right: 2.7rem;
+  }
+
+  .locationText {
+    font-size: 2.4rem;
+    letter-spacing: 0.8px;
+    line-height: 2.9rem;
+  }
+
+  .highlight {
+    color: #2cc84d;
+    font-family: "montserratbold", sans-serif;
+    font-size: 2.4rem;
+    letter-spacing: 0.8px;
+    line-height: 2.9rem;
+  }
+
+  .mapContainer {
+    width: 100%;
+    max-width: 76.3rem;
+  }
+
+  @media all and (max-width: 768px) {
+    .columnLeft {
+      margin-bottom: 3rem;
+    }
+
+    .title {
+      margin-bottom: 2.7rem;
+    }
+  }
+</style>

@@ -1,0 +1,155 @@
+---
+import triangle4 from "../assets/images/triangle4.webp";
+---
+
+<div class="firstSection column-grid">
+  <div class="textContainer box-half">
+    <div>
+      <h1>
+        AlpineTEC
+        <br /> IS THE <br />
+        DIFFERENCE
+      </h1>
+      <h3>
+        At AlpineTEC Ventures we bring a unique combination of Technology,
+        Experience and Capital to our partners and portfolio.
+      </h3>
+    </div>
+  </div>
+  <div class="box-half">
+    <div class="imageBox">
+      <div class="imageContainer">
+        <img
+          class="responsive-image"
+          src={triangle4.src}
+          width={triangle4.width}
+          height={triangle4.height}
+          alt="AlpineTEC triangle graphic"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="column-grid">
+  <div class="letterBox box-third">
+    <h1 class="bigLetter">T</h1>
+    <div class="textContent">
+      <h2 class="title">TECHNOLOGY</h2>
+      <p>
+        Alpine employs technology resources including engineers and architects,
+        UI/UX and design experts capable of rapid prototyping to full product
+        lifecycle... you dream it and we can help build it.
+      </p>
+    </div>
+  </div>
+
+  <div class="letterBox box-third">
+    <h1 class="bigLetter">E</h1>
+    <div class="textContent">
+      <h2 class="title">EXPERIENCE</h2>
+      <p>
+        Alpine and our advisors bring hundreds of years of practical experience
+        to help our portfolio companies validate product market fit, get in
+        front of buyers and find your customers.
+      </p>
+    </div>
+  </div>
+
+  <div class="letterBox box-third">
+    <h1 class="bigLetter">C</h1>
+    <div class="textContent">
+      <h2 class="title">CAPITAL</h2>
+      <p>
+        Alpine and its partners bring the access to capital necessary for a
+        company to scale and grow... we’ve been in your shoes as entrepreneurs
+        ourselves raising funds for the companies we have founded.
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .firstSection {
+    margin-bottom: 15rem;
+  }
+
+  .textContainer {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .imageBox {
+    display: flex;
+    justify-content: center;
+  }
+
+  .imageContainer {
+    max-width: 45rem;
+  }
+
+  .letterBox {
+    max-width: 40rem;
+    margin-right: 2rem;
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .letterBox:last-child {
+    margin-right: 0;
+  }
+
+  .bigLetter {
+    position: absolute;
+    font-size: 20rem;
+    margin-bottom: 0;
+    color: #2cc84d;
+    opacity: 0.23;
+    left: 0;
+    top: -7.5rem;
+  }
+
+  .textContent {
+    padding-left: 5rem;
+  }
+
+  .title {
+    margin-bottom: 2rem;
+  }
+
+  @media all and (max-width: 990px) {
+    .letterBox {
+      margin: 0 0 12rem 0;
+    }
+  }
+
+  @media all and (max-width: 968px) {
+    .imageContainer {
+      max-width: 32.2rem;
+    }
+  }
+
+  @media all and (max-width: 768px) {
+    .bigLetter {
+      top: -6rem;
+    }
+  }
+
+  @media all and (max-width: 540px) {
+    .letterBox {
+      max-width: 34.1rem;
+      margin: 0 0 12rem 0;
+    }
+
+    .bigLetter {
+      top: -5.5rem;
+    }
+
+    .textContent {
+      padding-left: 1.5rem;
+    }
+  }
+</style>

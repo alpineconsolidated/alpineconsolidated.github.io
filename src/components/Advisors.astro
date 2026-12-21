@@ -1,0 +1,366 @@
+---
+import { advisors } from "../data/advisors";
+import greenDownArrow from "../assets/images/greenDownArrow.svg";
+import blackSmallTriangle from "../assets/images/blackSmallTriangle.svg";
+---
+
+<div>
+  <div class="sectionTitle">
+    <h1>ADVISORS</h1>
+  </div>
+  <div class="peopleContainer" data-advisors-container>
+    {
+      advisors.map((person) => (
+        <div
+          class="personContainer"
+          id={`advisor-${person.slug}`}
+          data-advisor-card
+        >
+          <div class="person" data-person>
+            <div class="greenDownArrow" data-arrow>
+              <img
+                src={greenDownArrow.src}
+                width={greenDownArrow.width}
+                height={greenDownArrow.height}
+                alt=""
+                aria-hidden="true"
+              />
+            </div>
+            <div class="name">
+              <h5>{person.name}</h5>
+            </div>
+            <img
+              class="blackTriangle"
+              src={blackSmallTriangle.src}
+              width={blackSmallTriangle.width}
+              height={blackSmallTriangle.height}
+              alt=""
+              aria-hidden="true"
+              data-triangle
+            />
+          </div>
+
+          <p class="info">{person.info}</p>
+
+          <div class="personModal" data-modal>
+            <h4 class="personModal_name">{person.name}</h4>
+            <p>{person.info}</p>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const container = document.querySelector<HTMLElement>(
+    "[data-advisors-container]"
+  );
+  const cards = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-advisor-card]")
+  );
+
+  let activeCard: HTMLElement | null = null;
+  let hoveredCard: HTMLElement | null = null;
+  let rafId = 0;
+
+  function positionModal(card: HTMLElement) {
+    if (!container || window.innerWidth <= 580) return;
+    const personEl = card.querySelector<HTMLElement>("[data-person]");
+    const modalEl = card.querySelector<HTMLElement>("[data-modal]");
+    const triangleEl = card.querySelector<HTMLElement>("[data-triangle]");
+    if (!personEl || !modalEl || !triangleEl) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const personRect = personEl.getBoundingClientRect();
+    const modalHeight = modalEl.offsetHeight;
+
+    const fitsBelow = personRect.bottom + modalHeight + 44 < window.innerHeight;
+    const fitsAbove = personRect.top - modalHeight - 44 >= 90;
+    const isOffset = !fitsBelow && fitsAbove;
+
+    const relY = personRect.top - containerRect.top;
+    const top = isOffset
+      ? relY - modalHeight - 44
+      : relY + personRect.height + 44;
+
+    modalEl.style.top = `${top}px`;
+    triangleEl.classList.toggle("reverseBlackTriangle", isOffset);
+    triangleEl.classList.toggle("blackTriangle", !isOffset);
+  }
+
+  function setCardOpen(card: HTMLElement, open: boolean) {
+    const arrowEl = card.querySelector<HTMLElement>("[data-arrow]");
+    const modalEl = card.querySelector<HTMLElement>("[data-modal]");
+    const triangleEl = card.querySelector<HTMLElement>("[data-triangle]");
+
+    card.classList.toggle("black", open);
+    modalEl?.classList.toggle("showPersonModal", open);
+    triangleEl?.classList.toggle("showBlackTriangle", open);
+    if (arrowEl) {
+      arrowEl.classList.toggle("greenUpArrow", open);
+      arrowEl.classList.toggle("greenDownArrow", !open);
+    }
+    if (open) {
+      positionModal(card);
+    }
+  }
+
+  cards.forEach((card) => {
+    card.addEventListener("mouseenter", () => {
+      hoveredCard = card;
+      if (window.innerWidth >= 1025) {
+        positionModal(card);
+      }
+    });
+
+    card.addEventListener("mouseleave", () => {
+      if (hoveredCard === card) {
+        hoveredCard = null;
+      }
+    });
+
+    card.addEventListener("click", (e) => {
+      if (window.innerWidth > 1024) return;
+      e.stopPropagation();
+      const willOpen = activeCard !== card;
+      if (activeCard && activeCard !== card) {
+        setCardOpen(activeCard, false);
+      }
+      setCardOpen(card, willOpen);
+      activeCard = willOpen ? card : null;
+    });
+  });
+
+  document.addEventListener("click", () => {
+    if (activeCard && window.innerWidth <= 1024 && window.innerWidth > 580) {
+      setCardOpen(activeCard, false);
+      activeCard = null;
+    }
+  });
+
+  function scheduleUpdate() {
+    if (rafId) return;
+    rafId = window.requestAnimationFrame(() => {
+      rafId = 0;
+      if (window.innerWidth > 1024 && activeCard) {
+        setCardOpen(activeCard, false);
+        activeCard = null;
+      }
+      const target = hoveredCard || activeCard;
+      if (target) {
+        positionModal(target);
+      }
+    });
+  }
+
+  window.addEventListener("resize", scheduleUpdate, { passive: true });
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+</script>
+
+<style>
+  .sectionTitle {
+    margin-bottom: 12.2rem;
+  }
+
+  .greenDownArrow {
+    display: none;
+  }
+
+  .greenUpArrow {
+    display: none;
+  }
+
+  .info {
+    display: none;
+  }
+
+  .peopleContainer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    position: relative;
+  }
+
+  .personContainer {
+    display: flex;
+    min-width: 17.2rem;
+    margin-bottom: 6.8rem;
+    cursor: pointer;
+  }
+
+  .person {
+    position: relative;
+    max-width: 10rem;
+  }
+
+  .name h5 {
+    position: relative;
+    font-family: "montserratextrabold", sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.53px;
+    line-height: 1.9rem;
+  }
+
+  .blackTriangle {
+    visibility: hidden;
+    position: absolute;
+    transform: rotate(90deg);
+    top: calc(100% + 1rem);
+    left: 15%;
+  }
+
+  .reverseBlackTriangle {
+    visibility: hidden;
+    position: absolute;
+    transform: rotate(-90deg);
+    top: -4.4rem;
+    left: 15%;
+  }
+
+  .personModal_name {
+    color: #2cc84d;
+    font-family: "montserratextrabold", sans-serif;
+    font-size: 2.4rem;
+    letter-spacing: 0.8px;
+    line-height: 2.9rem;
+    margin-bottom: 1.6rem;
+    min-width: 20rem;
+  }
+
+  @media all and (min-width: 1025px) {
+    .personContainer:hover .name {
+      color: #2cc84d;
+    }
+
+    .personModal {
+      visibility: hidden;
+      pointer-events: none;
+      position: absolute;
+      z-index: 1;
+      background-color: #13100e;
+      width: 100%;
+      color: #fff;
+      padding: 3rem;
+      left: 0;
+    }
+
+    .personContainer:hover .personModal {
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .personContainer:hover .blackTriangle {
+      visibility: visible;
+    }
+
+    .personContainer:hover .reverseBlackTriangle {
+      visibility: visible;
+    }
+  }
+
+  @media all and (max-width: 1024px) {
+    .personModal {
+      display: none;
+    }
+
+    .black .name {
+      color: #2cc84d;
+    }
+
+    .showPersonModal.personModal {
+      display: block;
+      position: absolute;
+      z-index: 1;
+      background-color: #13100e;
+      width: 100%;
+      color: #fff;
+      padding: 3rem;
+      left: 0;
+    }
+
+    .showBlackTriangle.blackTriangle {
+      visibility: visible;
+    }
+
+    .showBlackTriangle.reverseBlackTriangle {
+      visibility: visible;
+    }
+  }
+
+  @media all and (max-width: 768px) {
+    .sectionTitle {
+      margin-bottom: 6.2rem;
+    }
+
+    .personContainer {
+      min-width: 15.66rem;
+    }
+  }
+
+  @media all and (max-width: 580px) {
+    .showPersonModal.personModal {
+      display: none;
+    }
+
+    .showBlackTriangle.blackTriangle {
+      visibility: hidden;
+    }
+
+    .showBlackTriangle.reverseBlackTriangle {
+      visibility: hidden;
+    }
+
+    .sectionTitle {
+      margin-bottom: 4rem;
+    }
+
+    .peopleContainer {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .personContainer {
+      display: block;
+      margin-bottom: 2.5rem;
+      width: 100%;
+    }
+
+    .person {
+      display: flex;
+      align-items: center;
+      max-width: 100%;
+      padding-left: 2rem;
+      margin-bottom: 0;
+    }
+
+    .greenDownArrow {
+      position: relative;
+      display: block;
+      padding-right: 2.4rem;
+    }
+
+    .greenUpArrow {
+      position: relative;
+      display: block;
+      padding-left: 2.4rem;
+      transform: rotate(180deg);
+    }
+
+    .black {
+      background-color: #000;
+      color: #fff;
+      padding: 1.6rem 1.6rem 1.6rem 0;
+      margin-bottom: 2.5rem;
+    }
+
+    .black > .person {
+      margin-bottom: 1.7rem;
+    }
+
+    .black .info {
+      display: block;
+      padding-left: 2rem;
+    }
+  }
+</style>

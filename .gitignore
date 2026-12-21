@@ -1,4 +1,14 @@
-node_modules
-.next
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Logs & OS
+npm-debug.log*
 .DS_Store
+
+# Environment
 .env
+.env.*

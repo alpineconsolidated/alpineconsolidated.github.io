@@ -1,0 +1,398 @@
+---
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  logo: ImageMetadata;
+  route: "alpine" | "alpineTEC";
+}
+
+const { logo, route } = Astro.props;
+const currentYear = new Date().getFullYear();
+---
+
+<div class="container" data-route={route}>
+  <div class="logo">
+    <img
+      src={logo.src}
+      width={logo.width}
+      height={logo.height}
+      alt="Alpine Consolidated"
+      loading="lazy"
+    />
+  </div>
+  <div style="position: relative;" class="column-grid">
+    <div class="box-half">
+      <span style="position: absolute; top: -11rem;" id="contact"></span>
+      <div class="textContainer">
+        <h1>CONTACT</h1>
+        <p>
+          We’re here if you want to schedule a visit, or to tell us about your
+          business ideas.
+          <br />
+          <br />
+          You can also contact us at:
+          <br />
+          <a href="mailto:contact@alpineconsolidated.com" class="highlight">
+            contact@alpineconsolidated.com
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="box-half">
+      <form class="formContainer" data-contact-form novalidate>
+        <input
+          type="text"
+          name="name"
+          placeholder="Name"
+          aria-label="Name"
+          autocomplete="name"
+          class="field"
+        />
+        <div class="errorContainer">
+          <div class="underline"></div>
+          <p class="errorMessage" data-error="name" hidden></p>
+        </div>
+
+        <input
+          type="email"
+          name="email"
+          placeholder="E-mail address"
+          aria-label="E-mail address"
+          autocomplete="email"
+          class="field"
+        />
+        <div class="errorContainer">
+          <div class="underline"></div>
+          <p class="errorMessage" data-error="email" hidden></p>
+        </div>
+
+        <input
+          type="tel"
+          name="phone"
+          placeholder="Phone no."
+          aria-label="Phone number"
+          autocomplete="tel"
+          class="field"
+        />
+        <div class="underline"></div>
+
+        <input
+          type="text"
+          name="message"
+          placeholder="How can we help?"
+          aria-label="How can we help?"
+          class="field"
+        />
+        <div class="errorContainer">
+          <div class="underline"></div>
+          <p class="errorMessage" data-error="message" hidden></p>
+        </div>
+
+        <div data-submitting hidden>
+          <p>Submitting...</p>
+        </div>
+
+        <h3 class="successMessage" data-success hidden></h3>
+
+        <div class="contactBtnContainer" data-submit-container>
+          <button type="submit" class="btn btnFull">CONTACT US</button>
+          <p class="submitError" data-submit-error hidden></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>
+    Designed and developed by{" "}
+    <a
+      href="https://www.e-spres-oh.com"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span class="highlight">[e-spres-oh]</span>
+    </a>
+  </p>
+  <p>&copy; Alpine Consolidated <span data-year>{currentYear}</span></p>
+</footer>
+
+<script>
+  import emailjs from "@emailjs/browser";
+
+  const yearEl = document.querySelector<HTMLElement>("[data-year]");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+  if (form) {
+    const nameInput = form.elements.namedItem("name") as HTMLInputElement;
+    const emailInput = form.elements.namedItem("email") as HTMLInputElement;
+    const phoneInput = form.elements.namedItem("phone") as HTMLInputElement;
+    const messageInput = form.elements.namedItem("message") as HTMLInputElement;
+
+    const submittingEl = form.querySelector<HTMLElement>("[data-submitting]");
+    const successEl = form.querySelector<HTMLElement>("[data-success]");
+    const submitContainer = form.querySelector<HTMLElement>(
+      "[data-submit-container]"
+    );
+    const submitErrorEl = form.querySelector<HTMLElement>(
+      "[data-submit-error]"
+    );
+
+    const touched: Record<string, boolean> = {
+      name: false,
+      email: false,
+      message: false,
+    };
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function getFieldError(field: "name" | "email" | "message"): string {
+      if (field === "name") {
+        return nameInput.value.trim() ? "" : "Name is required";
+      }
+      if (field === "email") {
+        const val = emailInput.value.trim();
+        if (!val) return "Email is required";
+        if (!emailRegex.test(val)) return "Please enter a valid email";
+        return "";
+      }
+      return messageInput.value.trim() ? "" : "Enter your message";
+    }
+
+    function renderFieldError(field: "name" | "email" | "message") {
+      const errEl = form?.querySelector<HTMLElement>(
+        `[data-error="${field}"]`
+      );
+      if (!errEl) return "";
+      const msg = touched[field] ? getFieldError(field) : "";
+      errEl.textContent = msg;
+      errEl.hidden = !msg;
+      return msg;
+    }
+
+    (["name", "email", "message"] as const).forEach((field) => {
+      const input = form.elements.namedItem(field) as HTMLInputElement;
+      input.addEventListener("blur", () => {
+        touched[field] = true;
+        renderFieldError(field);
+      });
+      input.addEventListener("input", () => {
+        if (touched[field]) {
+          renderFieldError(field);
+        }
+      });
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      touched.name = true;
+      touched.email = true;
+      touched.message = true;
+
+      const errName = renderFieldError("name");
+      const errEmail = renderFieldError("email");
+      const errMsg = renderFieldError("message");
+      if (errName || errEmail || errMsg) return;
+
+      if (submitErrorEl) {
+        submitErrorEl.textContent = "";
+        submitErrorEl.hidden = true;
+      }
+      if (submitContainer) submitContainer.hidden = true;
+      if (submittingEl) submittingEl.hidden = false;
+
+      try {
+        await emailjs.send(
+          "service_aux9q8h",
+          "contactform",
+          {
+            name: nameInput.value,
+            email: emailInput.value.trim(),
+            phone: phoneInput.value,
+            message: messageInput.value,
+          },
+          { publicKey: "7JhZZoK59ZPor12pY" }
+        );
+
+        form.reset();
+        touched.name = false;
+        touched.email = false;
+        touched.message = false;
+        if (submittingEl) submittingEl.hidden = true;
+        if (successEl) {
+          successEl.textContent = "Message sent successfully.";
+          successEl.hidden = false;
+        }
+      } catch (err: unknown) {
+        if (submittingEl) submittingEl.hidden = true;
+        if (submitContainer) submitContainer.hidden = false;
+        if (submitErrorEl) {
+          const message =
+            typeof err === "object" && err !== null && "text" in err
+              ? String((err as { text: string }).text)
+              : "Unable to send message right now. Please try again.";
+          submitErrorEl.textContent = message;
+          submitErrorEl.hidden = false;
+        }
+      }
+    });
+  }
+</script>
+
+<style>
+  .container {
+    margin: 5rem 9.2rem;
+  }
+
+  .logo {
+    margin-bottom: 3.6rem;
+  }
+
+  .highlight {
+    font-family: "montserratbold", sans-serif;
+  }
+
+  .textContainer {
+    margin-bottom: 5.6rem;
+  }
+
+  .formContainer {
+    display: flex;
+    flex-direction: column;
+    margin-left: 7rem;
+    max-width: 36.3rem;
+  }
+
+  .underline {
+    height: 1px;
+    width: 100%;
+    background-color: #fff;
+    margin-bottom: 2.8rem;
+  }
+
+  .field {
+    position: relative;
+    width: 100%;
+    font-family: "montserratlight", sans-serif;
+    font-size: 1.5rem;
+    line-height: 2.4rem;
+    color: white;
+    margin-bottom: 6.73px;
+  }
+
+  .field::placeholder {
+    color: white;
+    opacity: 1;
+  }
+
+  .field:-webkit-autofill,
+  .field:-webkit-autofill:hover,
+  .field:-webkit-autofill:focus {
+    -webkit-text-fill-color: #fff;
+    transition: background-color 9999s ease-in-out 0s;
+  }
+
+  .errorContainer {
+    position: relative;
+  }
+
+  .successMessage {
+    font-size: 2rem;
+    font-family: "montserratbold", sans-serif;
+    letter-spacing: 0.8px;
+    line-height: 2.9rem;
+  }
+
+  .errorMessage {
+    position: absolute;
+    font-size: 1.2rem;
+    top: 0.4rem;
+    color: #ff4d4d;
+  }
+
+  .submitError {
+    margin-top: 1.2rem;
+    color: #ff4d4d;
+  }
+
+  .btn {
+    border-radius: 0;
+    height: 5rem;
+    min-width: 18.5rem;
+    border: 2px solid #2cc84d;
+    letter-spacing: 0.53px;
+    line-height: 1.9rem;
+    font-family: "montserratbold", sans-serif;
+    font-size: 1.6rem;
+    cursor: pointer;
+    margin-right: 2.4rem;
+  }
+
+  .btnFull {
+    color: white;
+    background-color: #2cc84d;
+  }
+
+  .footer {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .footer p {
+    font-size: 12px;
+    letter-spacing: 0.4px;
+    line-height: 24px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media all and (max-width: 1024px) {
+    .container {
+      margin: 0;
+    }
+  }
+
+  @media all and (max-width: 968px) {
+    .textContainer {
+      margin-bottom: 2.4rem;
+    }
+
+    .formContainer {
+      margin: 0 0 5.6rem 0;
+    }
+  }
+
+  @media all and (max-width: 768px) {
+    .footer {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+
+  @media all and (max-width: 540px) {
+    .textContainer p {
+      font-size: 1.2rem;
+      letter-spacing: 0.4px;
+      line-height: 2.4rem;
+    }
+
+    .btn {
+      width: 100%;
+      margin-right: 0;
+    }
+  }
+
+  @media all and (max-width: 350px) {
+    .footer p {
+      font-size: 11px;
+    }
+  }
+</style>

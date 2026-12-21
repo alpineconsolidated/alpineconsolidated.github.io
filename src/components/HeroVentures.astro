@@ -1,0 +1,99 @@
+---
+interface Props {
+  learnMoreHref?: string;
+}
+
+const { learnMoreHref = "#alpinetec-difference" } = Astro.props;
+---
+
+<div class="column-grid">
+  <div class="box-half">
+    <div class="container">
+      <div class="textBox">
+        <h1>
+          <span style="white-space: nowrap;">ACCELERATING</span>
+          <br />
+          <span style="white-space: nowrap;">THE CLIMB</span>
+        </h1>
+        <h4>We help founders build their dreams and scale for success</h4>
+      </div>
+      <div class="buttons">
+        <a href="#contact" class="btn btnFull">CONTACT US</a>
+        <a href={learnMoreHref} class="btn btnEmpty">LEARN MORE</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .textBox {
+    position: relative;
+    z-index: 1;
+  }
+
+  .buttons {
+    display: flex;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0;
+    height: 5rem;
+    min-width: 18.5rem;
+    border: 2px solid #2cc84d;
+    letter-spacing: 0.53px;
+    line-height: 1.9rem;
+    font-family: "montserratbold", sans-serif;
+    font-size: 1.6rem;
+    cursor: pointer;
+    margin-right: 2.4rem;
+    padding: 0 1.6rem;
+  }
+
+  .btn:last-child {
+    margin-right: 0;
+  }
+
+  .btnFull {
+    color: white;
+    background-color: #2cc84d;
+  }
+
+  .btnEmpty {
+    color: #2cc84d;
+    background-color: transparent;
+  }
+
+  @media all and (max-width: 540px) {
+    .container {
+      min-height: 40rem;
+    }
+
+    .buttons {
+      display: block;
+    }
+
+    .btn {
+      display: flex;
+      width: 100%;
+      margin-bottom: 1.6rem;
+      margin-right: 0;
+    }
+
+    .btn:last-child {
+      margin-bottom: 0;
+    }
+
+    .textBox h4 {
+      margin-bottom: 6rem;
+    }
+  }
+</style>
