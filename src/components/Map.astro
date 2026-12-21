@@ -1,0 +1,101 @@
+---
+const locations = [
+  { icon: '/images/location.svg', label: 'Headquartered in', place: 'Washington DC' },
+  { icon: '/images/location.svg', label: 'Offices in', place: 'Chicago' },
+  { icon: '/images/locationGreen.svg', label: 'Investments', place: 'Globally' },
+];
+---
+
+<section class="white">
+  <div class="column-grid">
+    <div class="column-left box-third">
+      <div class="title">
+        <h2 class="section-heading">WHERE</h2>
+      </div>
+      <div>
+        {locations.map((loc) => (
+          <div class="address">
+            <img src={loc.icon} alt="" width="46" height="67" aria-hidden="true" loading="lazy" />
+            <p>
+              <span class="location-text">{loc.label}</span><br />
+              <span class="highlight">{loc.place}</span>
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="column-right box-two-thirds">
+      <div class="map-container">
+        <img
+          class="responsive-image"
+          src="/images/map.svg"
+          alt="Global investment map highlighting Washington DC, Chicago, and worldwide offices"
+          width="763"
+          height="496"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .column-left {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .column-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .title {
+    margin-bottom: 5.7rem;
+  }
+
+  .address {
+    display: flex;
+    margin-bottom: 5rem;
+    align-items: center;
+  }
+
+  .address:last-child {
+    margin-bottom: 0;
+  }
+
+  .address img {
+    margin-right: 2.7rem;
+  }
+
+  .location-text {
+    font-size: 2.4rem;
+    letter-spacing: 0.8px;
+    line-height: 2.9rem;
+  }
+
+  .highlight {
+    color: #2cc84d;
+    font-family: "montserratbold", sans-serif;
+    font-size: 2.4rem;
+    letter-spacing: 0.8px;
+    line-height: 2.9rem;
+  }
+
+  .map-container {
+    max-width: 76.3rem;
+    width: 100%;
+  }
+
+  @media all and (max-width: 768px) {
+    .column-left {
+      margin-bottom: 3rem;
+    }
+
+    .title {
+      margin-bottom: 2.7rem;
+    }
+  }
+</style>

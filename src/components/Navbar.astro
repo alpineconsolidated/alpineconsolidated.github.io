@@ -1,0 +1,218 @@
+---
+interface Props {
+  variant?: 'alpine' | 'tec';
+}
+
+const { variant = 'alpine' } = Astro.props;
+const isTec = variant === 'tec';
+const logoSrc = isTec ? '/images/AlpineTEC_H.svg' : '/images/AlpineCons_H.svg';
+const logoAlt = isTec ? 'AlpineTEC Ventures' : 'Alpine Consolidated';
+const logoWidth = isTec ? 187 : 168;
+---
+
+<header class="navbar" data-navbar>
+  <div class="nav-inner box-wide">
+    <a href={isTec ? '/TEC' : '/'} class="logo" aria-label={logoAlt}>
+      <img src={logoSrc} alt={logoAlt} width={logoWidth} height="60" />
+    </a>
+
+    <button
+      type="button"
+      class="burger-btn"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="nav-menu"
+      data-burger
+    >
+      <span class="menu-line"></span>
+      <span class="menu-line"></span>
+      <span class="menu-line"></span>
+    </button>
+
+    <nav aria-label="Primary">
+      <ul id="nav-menu" class="nav-links" data-nav-menu>
+        <li class="menu-item">
+          <a href="/" class:list={[{ active: !isTec }]}>Alpine Consolidated</a>
+        </li>
+        {isTec && (
+          <li class="menu-item">
+            <a href="/TEC" class="active">AlpineTEC Ventures</a>
+          </li>
+        )}
+        <li class="menu-item">
+          <a href="#contact" data-nav-close>Contact Us</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="nav-spacer"></div>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-navbar]');
+  const burger = header?.querySelector<HTMLButtonElement>('[data-burger]');
+  const closeLinks = header?.querySelectorAll<HTMLAnchorElement>('[data-nav-close]');
+
+  function setMenuOpen(open: boolean) {
+    if (!header || !burger) return;
+    header.dataset.open = open ? 'true' : 'false';
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  burger?.addEventListener('click', () => {
+    const isOpen = header?.dataset.open === 'true';
+    setMenuOpen(!isOpen);
+  });
+
+  closeLinks?.forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header?.dataset.open === 'true') {
+      setMenuOpen(false);
+      burger?.focus();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1024 && header?.dataset.open === 'true') {
+      setMenuOpen(false);
+    }
+  });
+</script>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    background-color: #fff;
+  }
+
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    height: 9rem;
+    align-items: center;
+  }
+
+  .logo img {
+    height: 6rem;
+    width: auto;
+    display: block;
+  }
+
+  .burger-btn {
+    display: none;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+  }
+
+  .menu-item {
+    font-family: "montserratregular", sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.53px;
+    line-height: 1.9rem;
+    margin-left: 2.4rem;
+    color: #000;
+  }
+
+  .active {
+    color: #2cc84d;
+    font-family: "montserratbold", sans-serif;
+  }
+
+  .nav-spacer {
+    height: 9rem;
+    width: 100%;
+  }
+
+  .menu-line {
+    display: block;
+    width: 2.5rem;
+    height: 0.4rem;
+    margin: 0.3rem 0;
+    border-radius: 112rem;
+    background: #2cc84d;
+    transition: transform 0.3s ease, opacity 0.3s ease, width 0.3s ease;
+  }
+
+  .menu-line:nth-child(2) {
+    width: 4rem;
+  }
+
+  .menu-line:nth-child(3) {
+    width: 5.5rem;
+  }
+
+  @media all and (max-width: 1024px) {
+    .logo img {
+      height: 4.8rem;
+    }
+
+    .burger-btn {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.8rem 0;
+    }
+
+    .menu-line {
+      margin: 0;
+    }
+
+    .navbar[data-open="true"] .menu-line:nth-child(1) {
+      transform: translateY(1rem) rotate(-45deg);
+      width: 4.2rem;
+    }
+
+    .navbar[data-open="true"] .menu-line:nth-child(2) {
+      opacity: 0;
+    }
+
+    .navbar[data-open="true"] .menu-line:nth-child(3) {
+      transform: translateY(-1rem) rotate(45deg);
+      width: 4.2rem;
+    }
+
+    .nav-links {
+      position: fixed;
+      top: 9rem;
+      left: 0;
+      width: 100%;
+      flex-direction: column;
+      text-align: center;
+      background-color: #fff;
+      padding: 1.5rem 0 4.4rem;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-1.6rem);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    }
+
+    .navbar[data-open="true"] .nav-links {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .menu-item {
+      margin-left: 0;
+      margin-bottom: 2.8rem;
+    }
+
+    .menu-item:last-child {
+      margin-bottom: 0;
+    }
+  }
+</style>

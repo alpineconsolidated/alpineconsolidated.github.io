@@ -1,0 +1,160 @@
+---
+import { leaders } from '../data/leadership';
+---
+
+<section id="leadership" class="black leadership-section">
+  <div class="leadership-container">
+    <div class="top-path" aria-hidden="true">
+      <img src="/images/path.svg" alt="" width="1320" height="320" loading="lazy" />
+    </div>
+    <div class="leadership-title">
+      <h2 class="section-heading">LEADERSHIP</h2>
+    </div>
+    <div class="people-container">
+      {leaders.map((person) => (
+        <article class="person-card">
+          <div class="card-path" style={`left: ${person.pathOffset};`} aria-hidden="true">
+            <img src="/images/path.svg" alt="" width="1320" height="320" loading="lazy" />
+          </div>
+          <img
+            class="portrait"
+            src={person.image}
+            alt={person.name}
+            width={person.width}
+            height={person.height}
+            loading="lazy"
+          />
+          <h3 class="name">{person.name}</h3>
+          <p class="position">{person.position}</p>
+          <p class="description">{person.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .leadership-section {
+    position: relative;
+  }
+
+  .leadership-container {
+    position: relative;
+  }
+
+  .top-path {
+    position: absolute;
+    top: -11rem;
+    left: -20rem;
+    pointer-events: none;
+  }
+
+  .leadership-title {
+    margin-bottom: 6.7rem;
+  }
+
+  .people-container {
+    display: flex;
+    position: relative;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .person-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 0 1 27rem;
+    position: relative;
+    padding: 0 1rem;
+  }
+
+  .card-path {
+    position: absolute;
+    top: -15rem;
+    pointer-events: none;
+  }
+
+  .portrait {
+    position: relative;
+    margin-bottom: 1.6rem;
+  }
+
+  .name {
+    font-size: 2.4rem;
+    font-family: "montserratbold", sans-serif;
+    letter-spacing: 0.8px;
+    line-height: 2.9rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .position {
+    color: #a4a4a4;
+    font-size: 1.5rem;
+    font-family: "montserratbold", sans-serif;
+    letter-spacing: 0.5px;
+    line-height: 2rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .description {
+    font-size: 1.3rem;
+    letter-spacing: 0.43px;
+    line-height: 2rem;
+  }
+
+  @media all and (min-width: 769px) {
+    .card-path {
+      display: none;
+    }
+  }
+
+  @media all and (max-width: 1420px) {
+    .person-card {
+      flex: 0 1 24rem;
+    }
+  }
+
+  @media all and (max-width: 1275px) {
+    .person-card {
+      flex: 1 1 35rem;
+    }
+
+    .person-card:first-child {
+      margin-bottom: 6rem;
+    }
+
+    .person-card:nth-of-type(odd) {
+      padding-right: 2rem;
+    }
+
+    .person-card:nth-of-type(even) {
+      padding-left: 2rem;
+    }
+  }
+
+  @media all and (max-width: 1024px) {
+    .person-card {
+      flex: 1 1 30rem;
+    }
+  }
+
+  @media all and (max-width: 768px) {
+    .people-container {
+      justify-content: center;
+    }
+
+    .top-path {
+      display: none;
+    }
+
+    .person-card {
+      flex: 1 1 32rem;
+      margin-bottom: 6rem;
+    }
+
+    .person-card:last-child {
+      margin-bottom: 0;
+    }
+  }
+</style>

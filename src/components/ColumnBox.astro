@@ -1,0 +1,84 @@
+---
+import { siteContent } from '../data/siteContent';
+const { beliefs } = siteContent.tec;
+---
+
+<section class="black">
+  <div class="container">
+    <div class="path" aria-hidden="true">
+      <img src="/images/path.svg" alt="" width="1320" height="320" loading="lazy" />
+    </div>
+    <div class="title">
+      <h2 class="section-heading">
+        WHAT<br />WE BELIEVE
+      </h2>
+    </div>
+    <div class="column-grid">
+      {beliefs.map((belief) => (
+        <div class="text-box box-third">
+          <h3 class="subtitle">
+            {belief.titleLines.map((line, idx) => (
+              <>
+                {idx > 0 && <br />}
+                {line}
+              </>
+            ))}
+          </h3>
+          <p>{belief.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .container {
+    position: relative;
+  }
+
+  .title {
+    margin-bottom: 10rem;
+    position: relative;
+  }
+
+  .subtitle {
+    margin-bottom: 1rem;
+  }
+
+  .text-box {
+    padding: 0 1.5rem;
+  }
+
+  .text-box:first-child {
+    padding-left: 0;
+  }
+
+  .text-box:last-child {
+    padding-right: 0;
+  }
+
+  .path {
+    position: absolute;
+    top: -4rem;
+    left: -10rem;
+    pointer-events: none;
+  }
+
+  @media all and (max-width: 990px) {
+    .text-box {
+      margin-bottom: 2rem;
+      padding: 0 2rem 0 0;
+    }
+  }
+
+  @media all and (max-width: 768px) {
+    .title {
+      margin-bottom: 5rem;
+    }
+
+    .path {
+      top: -10rem;
+      left: -50rem;
+    }
+  }
+</style>

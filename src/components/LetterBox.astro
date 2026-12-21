@@ -1,0 +1,136 @@
+---
+import { siteContent } from '../data/siteContent';
+const { letterIntro, letters } = siteContent.tec;
+---
+
+<section id="difference" class="whiteTEC">
+  <div class="first-section column-grid">
+    <div class="text-container box-half">
+      <div>
+        <h2 class="section-heading">
+          AlpineTEC<br />IS THE<br />DIFFERENCE
+        </h2>
+        <h3>{letterIntro}</h3>
+      </div>
+    </div>
+    <div class="box-half">
+      <div class="image-box">
+        <div class="image-container">
+          <img
+            class="responsive-image"
+            src="/images/triangle4.webp"
+            alt="AlpineTEC difference graphic"
+            width="894"
+            height="906"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="column-grid">
+    {letters.map((item) => (
+      <div class="letter-box box-third">
+        <span class="big-letter" aria-hidden="true">{item.letter}</span>
+        <div class="text-content">
+          <h3 class="pillar-title">{item.title}</h3>
+          <p>{item.body}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .first-section {
+    margin-bottom: 15rem;
+  }
+
+  .text-container {
+    display: flex;
+    align-items: center;
+  }
+
+  .image-box {
+    display: flex;
+    justify-content: center;
+  }
+
+  .image-container {
+    max-width: 45rem;
+  }
+
+  .letter-box {
+    max-width: 40rem;
+    margin-right: 2rem;
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .letter-box:last-child {
+    margin-right: 0;
+  }
+
+  .big-letter {
+    position: absolute;
+    font-family: "montserratblack", sans-serif;
+    font-size: 20rem;
+    line-height: 24rem;
+    color: #2cc84d;
+    opacity: 0.23;
+    left: 0;
+    top: -7.5rem;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .text-content {
+    padding-left: 5rem;
+  }
+
+  .pillar-title {
+    font-size: 3.2rem;
+    letter-spacing: 1.07px;
+    line-height: 3.8rem;
+    font-family: "montserratblack", sans-serif;
+    margin-bottom: 2rem;
+  }
+
+  @media all and (max-width: 990px) {
+    .letter-box {
+      margin: 0 0 12rem;
+    }
+
+    .letter-box:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  @media all and (max-width: 968px) {
+    .image-container {
+      max-width: 32.2rem;
+    }
+  }
+
+  @media all and (max-width: 768px) {
+    .big-letter {
+      top: -6rem;
+    }
+  }
+
+  @media all and (max-width: 540px) {
+    .letter-box {
+      max-width: 34.1rem;
+    }
+
+    .big-letter {
+      top: -5.5rem;
+    }
+
+    .text-content {
+      padding-left: 1.5rem;
+    }
+  }
+</style>

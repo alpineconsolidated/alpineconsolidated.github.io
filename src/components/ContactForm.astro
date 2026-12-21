@@ -1,0 +1,315 @@
+---
+interface Props {
+  variant?: 'alpine' | 'tec';
+}
+
+const { variant = 'alpine' } = Astro.props;
+const isTec = variant === 'tec';
+const logoSrc = isTec ? '/images/AlpineTEC_V.svg' : '/images/AlpineCons_V.svg';
+const logoAlt = isTec ? 'AlpineTEC Ventures' : 'Alpine Consolidated';
+const logoWidth = isTec ? 153 : 118;
+const logoHeight = isTec ? 159 : 162;
+const currentYear = new Date().getFullYear();
+---
+
+<div id="contact" class="contact-container">
+  <div class="logo">
+    <img src={logoSrc} alt={logoAlt} width={logoWidth} height={logoHeight} loading="lazy" />
+  </div>
+  <div class="column-grid">
+    <div class="box-half">
+      <div class="text-container">
+        <h2 class="section-heading">CONTACT</h2>
+        <p>
+          We’re here if you want to schedule a visit, or to tell us about your business ideas.
+          <br /><br />
+          You can also contact us at:
+          <br />
+          <a class="highlight" href="mailto:contact@alpineconsolidated.com">
+            contact@alpineconsolidated.com
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="box-half">
+      <form class="form-container" data-contact-form novalidate>
+        <label class="sr-only" for="contact-name">Name</label>
+        <input
+          id="contact-name"
+          type="text"
+          name="name"
+          placeholder="Name"
+          autocomplete="name"
+          required
+          class="field"
+        />
+        <div class="error-container">
+          <div class="underline"></div>
+          <p class="error-message" data-error="name"></p>
+        </div>
+
+        <label class="sr-only" for="contact-email">E-mail address</label>
+        <input
+          id="contact-email"
+          type="email"
+          name="email"
+          placeholder="E-mail address"
+          autocomplete="email"
+          required
+          class="field"
+        />
+        <div class="error-container">
+          <div class="underline"></div>
+          <p class="error-message" data-error="email"></p>
+        </div>
+
+        <label class="sr-only" for="contact-phone">Phone number</label>
+        <input
+          id="contact-phone"
+          type="tel"
+          name="phone"
+          placeholder="Phone no."
+          autocomplete="tel"
+          class="field"
+        />
+        <div class="underline"></div>
+
+        <label class="sr-only" for="contact-message">How can we help?</label>
+        <input
+          id="contact-message"
+          type="text"
+          name="message"
+          placeholder="How can we help?"
+          required
+          class="field"
+        />
+        <div class="error-container">
+          <div class="underline"></div>
+          <p class="error-message" data-error="message"></p>
+        </div>
+
+        <div class="submit-area">
+          <button type="submit" class="btn btnFull" data-submit-btn>CONTACT US</button>
+          <p class="status-message" data-form-status role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="footer-meta">
+  <p>
+    Designed and developed by{' '}
+    <a href="https://www.e-spres-oh.com" target="_blank" rel="noopener noreferrer">
+      <span class="highlight">[e-spres-oh]</span>
+    </a>
+  </p>
+  <p>&copy; Alpine Consolidated {currentYear}</p>
+</div>
+
+<script>
+  import emailjs from '@emailjs/browser';
+
+  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    const submitBtn = form.querySelector<HTMLButtonElement>('[data-submit-btn]');
+    const statusEl = form.querySelector<HTMLElement>('[data-form-status]');
+
+    const setError = (field: string, msg: string) => {
+      const el = form.querySelector<HTMLElement>(`[data-error="${field}"]`);
+      if (el) el.textContent = msg;
+    };
+
+    form.querySelectorAll<HTMLInputElement>('input').forEach((input) => {
+      input.addEventListener('input', () => setError(input.name, ''));
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!submitBtn || !statusEl) return;
+
+      const data = new FormData(form);
+      const name = String(data.get('name') ?? '').trim();
+      const email = String(data.get('email') ?? '').trim();
+      const phone = String(data.get('phone') ?? '').trim();
+      const message = String(data.get('message') ?? '').trim();
+
+      setError('name', '');
+      setError('email', '');
+      setError('message', '');
+      statusEl.textContent = '';
+      statusEl.dataset.state = '';
+
+      let valid = true;
+      if (!name) {
+        setError('name', 'Name is required');
+        valid = false;
+      }
+      if (!email) {
+        setError('email', 'Email is required');
+        valid = false;
+      } else if (!EMAIL_REGEX.test(email)) {
+        setError('email', 'Please enter a valid email');
+        valid = false;
+      }
+      if (!message) {
+        setError('message', 'Enter your message');
+        valid = false;
+      }
+      if (!valid) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'SUBMITTING...';
+
+      try {
+        await emailjs.send(
+          'service_aux9q8h',
+          'contactform',
+          { name, email, phone, message },
+          { publicKey: '7JhZZoK59ZPor12pY' }
+        );
+        form.reset();
+        submitBtn.hidden = true;
+        statusEl.dataset.state = 'success';
+        statusEl.textContent = 'Message sent successfully.';
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'CONTACT US';
+        const errText =
+          err && typeof err === 'object' && 'text' in err && typeof err.text === 'string'
+            ? err.text
+            : 'Unable to send message right now. Please email contact@alpineconsolidated.com.';
+        statusEl.dataset.state = 'error';
+        statusEl.textContent = errText;
+      }
+    });
+  });
+</script>
+
+<style>
+  .contact-container {
+    margin: 5rem 9.2rem;
+    scroll-margin-top: 11rem;
+  }
+
+  .logo {
+    margin-bottom: 3.6rem;
+  }
+
+  .highlight {
+    font-family: "montserratbold", sans-serif;
+  }
+
+  .text-container {
+    margin-bottom: 5.6rem;
+  }
+
+  .form-container {
+    display: flex;
+    flex-direction: column;
+    margin-left: 7rem;
+    max-width: 36.3rem;
+  }
+
+  .underline {
+    height: 1px;
+    width: 100%;
+    background-color: #fff;
+    margin-bottom: 2.8rem;
+  }
+
+  .field {
+    position: relative;
+    font-family: "montserratlight", sans-serif;
+    font-size: 1.5rem;
+    line-height: 2.4rem;
+    color: #fff;
+    margin-bottom: 0.67rem;
+    width: 100%;
+  }
+
+  .field::placeholder {
+    color: #fff;
+    opacity: 1;
+  }
+
+  .error-container {
+    position: relative;
+  }
+
+  .error-message {
+    position: absolute;
+    font-size: 1.2rem;
+    top: 0.4rem;
+    color: #ff4d4f;
+  }
+
+  .status-message {
+    margin-top: 1.2rem;
+  }
+
+  .status-message[data-state="success"] {
+    font-size: 2rem;
+    font-family: "montserratbold", sans-serif;
+    letter-spacing: 0.8px;
+    line-height: 2.9rem;
+    margin-top: 0;
+  }
+
+  .status-message[data-state="error"] {
+    color: #ff4d4f;
+    font-size: 1.4rem;
+  }
+
+  .footer-meta {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .footer-meta p {
+    font-size: 1.2rem;
+    letter-spacing: 0.4px;
+    line-height: 2.4rem;
+  }
+
+  @media all and (max-width: 1024px) {
+    .contact-container {
+      margin: 0;
+    }
+  }
+
+  @media all and (max-width: 968px) {
+    .text-container {
+      margin-bottom: 2.4rem;
+    }
+
+    .form-container {
+      margin: 0 0 5.6rem;
+    }
+  }
+
+  @media all and (max-width: 768px) {
+    .footer-meta {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+
+  @media all and (max-width: 540px) {
+    .text-container p {
+      font-size: 1.2rem;
+      letter-spacing: 0.4px;
+      line-height: 2.4rem;
+    }
+  }
+
+  @media all and (max-width: 350px) {
+    .footer-meta p {
+      font-size: 1.1rem;
+    }
+  }
+</style>

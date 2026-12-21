@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import ContactForm from '../components/ContactForm.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  variant?: 'alpine' | 'tec';
+}
+
+const {
+  title,
+  description = 'Washington-based venture investment company since 1996, capitalizing, growing, and exiting unique business models.',
+  variant = 'alpine',
+} = Astro.props;
+
+const isTec = variant === 'tec';
+const favicon32 = isTec ? '/images/favicon-32x32.png' : '/images/faviconA-32x32.png';
+const favicon16 = isTec ? '/images/favicon-16x16.png' : '/images/faviconA-16x16.png';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link
+      rel="preload"
+      href="/fonts/montserrat-black-webfont.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="icon" type="image/png" sizes="32x32" href={favicon32} />
+    <link rel="icon" type="image/png" sizes="16x16" href={favicon16} />
+  </head>
+  <body>
+    <div class="page-shell">
+      <Navbar variant={variant} />
+      <main class="box-wide">
+        <slot />
+      </main>
+      <div class:list={['contactSectionContainer', { 'contactSectionContainer--tec': isTec }]}>
+        <div class="box-wide">
+          <footer class="contactSection">
+            <ContactForm variant={variant} />
+          </footer>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+
+<style>
+  .page-shell {
+    overflow-x: clip;
+  }
+</style>

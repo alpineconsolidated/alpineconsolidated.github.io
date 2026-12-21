@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import SplitSection from '../components/SplitSection.astro';
+import Leadership from '../components/Leadership.astro';
+import Advisors from '../components/Advisors.astro';
+import { siteContent } from '../data/siteContent';
+
+const {
+  heroSubtitle,
+  focusSubtitle,
+  focusParagraphs,
+  experienceSubtitle,
+  experienceParagraphs,
+} = siteContent.home;
+---
+
+<Layout title="Alpine Consolidated" variant="alpine">
+  <Hero
+    subtitle={heroSubtitle}
+    learnMoreHref="#focus"
+    backgroundImage="/images/wis.webp"
+    variant="alpine"
+  >
+    <h1 class="special-title">
+      <span class="title-line">WASHINGTON BASED</span><br />
+      <span class="title-line highlight">VENTURE INVESTMENT</span><br />
+      <span class="title-line">COMPANY SINCE 1996</span>
+    </h1>
+  </Hero>
+
+  <SplitSection
+    id="focus"
+    subtitle={focusSubtitle}
+    paragraphs={focusParagraphs}
+    imageSrc="/images/triangle1.webp"
+    imageAlt="Our Focus mountain collage"
+    imageWidth={373}
+    imageHeight={464}
+    imageMaxWidth="37.3rem"
+    imagePosition="left"
+  >
+    <span slot="heading" class="noWrap">OUR FOCUS</span>
+  </SplitSection>
+
+  <SplitSection
+    id="experience"
+    subtitle={experienceSubtitle}
+    paragraphs={experienceParagraphs}
+    imageSrc="/images/triangle2.webp"
+    imageAlt="Our Experience mountain collage"
+    imageWidth={812}
+    imageHeight={928}
+    imageMaxWidth="40.6rem"
+    imagePosition="right"
+  >
+    <span slot="heading" class="noWrap">OUR EXPERIENCE</span>
+  </SplitSection>
+
+  <Leadership />
+  <Advisors />
+</Layout>
+
+<style>
+  .special-title {
+    font-size: 4rem;
+    font-family: "montserratlight", sans-serif;
+    letter-spacing: 1.33px;
+    line-height: 4.8rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .title-line {
+    white-space: nowrap;
+  }
+
+  .highlight {
+    font-family: "montserratextrabold", sans-serif;
+  }
+
+  @media all and (max-width: 768px) {
+    .special-title {
+      font-size: 2.4rem;
+      letter-spacing: 0.8px;
+      line-height: 2.9rem;
+    }
+  }
+
+  @media all and (max-width: 370px) {
+    .special-title {
+      font-size: 2.1rem;
+    }
+  }
+</style>

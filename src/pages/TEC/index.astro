@@ -1,0 +1,59 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/Hero.astro';
+import Testimonial from '../../components/Testimonial.astro';
+import LetterBox from '../../components/LetterBox.astro';
+import ColumnBox from '../../components/ColumnBox.astro';
+import SplitSection from '../../components/SplitSection.astro';
+import Map from '../../components/Map.astro';
+import { siteContent } from '../../data/siteContent';
+
+const { heroSubtitle, lookingSubtitle, lookingParagraphs } = siteContent.tec;
+---
+
+<Layout
+  title="AlpineTEC Ventures"
+  description="At AlpineTEC Ventures we bring Technology, Experience, and Capital to help founders build their dreams and scale for success."
+  variant="tec"
+>
+  <Hero
+    subtitle={heroSubtitle}
+    learnMoreHref="#difference"
+    backgroundImage="/images/heroTriangle.webp"
+    variant="tec"
+  >
+    <h1>
+      <span class="title-line">ACCELERATING</span><br />
+      <span class="title-line">THE CLIMB</span>
+    </h1>
+  </Hero>
+
+  <Testimonial />
+  <LetterBox />
+  <ColumnBox />
+
+  <SplitSection
+    id="looking-for"
+    subtitle={lookingSubtitle}
+    paragraphs={lookingParagraphs}
+    imageSrc="/images/triangle5.svg"
+    imageAlt="What We're Looking For mountain graphic"
+    imageWidth={497}
+    imageHeight={496}
+    imageMaxWidth="50rem"
+    imagePosition="left"
+  >
+    <Fragment slot="heading">
+      <span class="noWrap">WHAT WE’RE</span><br />
+      <span class="noWrap">LOOKING FOR</span>
+    </Fragment>
+  </SplitSection>
+
+  <Map />
+</Layout>
+
+<style>
+  .title-line {
+    white-space: nowrap;
+  }
+</style>

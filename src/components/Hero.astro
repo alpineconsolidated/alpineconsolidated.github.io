@@ -1,0 +1,113 @@
+---
+interface Props {
+  subtitle: string;
+  learnMoreHref: string;
+  backgroundImage: string;
+  variant?: 'alpine' | 'tec';
+}
+
+const {
+  subtitle,
+  learnMoreHref,
+  backgroundImage,
+  variant = 'alpine',
+} = Astro.props;
+---
+
+<section
+  class:list={['hero', 'black', { 'hero--tec': variant === 'tec' }]}
+  style={`--hero-bg: url('${backgroundImage}');`}
+>
+  <div class="column-grid hero-grid">
+    <div class="box-half">
+      <div class="container">
+        <div class="text-box">
+          <slot />
+          <p class="subtitle">{subtitle}</p>
+        </div>
+        <div class="buttons">
+          <a href="#contact" class="btn btnFull">CONTACT US</a>
+          <a href={learnMoreHref} class="btn btnEmpty">LEARN MORE</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background-image: var(--hero-bg);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: 100% 100%;
+    min-height: 63.4rem;
+  }
+
+  .hero-grid {
+    width: 100%;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .text-box {
+    position: relative;
+    z-index: 1;
+  }
+
+  .subtitle {
+    font-size: 2rem;
+    letter-spacing: 0.67px;
+    line-height: 3.2rem;
+    font-family: "merriweatherbold", serif;
+    margin-bottom: 4rem;
+  }
+
+  .buttons {
+    display: flex;
+  }
+
+  @media all and (max-width: 1024px) {
+    .hero {
+      min-height: inherit;
+    }
+  }
+
+  @media all and (max-width: 768px) {
+    .subtitle {
+      font-size: 1.6rem;
+      letter-spacing: 0.53px;
+      line-height: 2.4rem;
+    }
+  }
+
+  @media all and (max-width: 540px) {
+    .hero {
+      background-position: 0 0;
+      background-size: cover;
+      min-height: 52rem;
+    }
+
+    .hero--tec {
+      background-position: -50% 0;
+    }
+
+    .container {
+      min-height: 40rem;
+    }
+
+    .buttons {
+      display: block;
+    }
+
+    .subtitle {
+      margin-bottom: 6rem;
+    }
+  }
+</style>
